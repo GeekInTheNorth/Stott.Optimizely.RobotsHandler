@@ -135,6 +135,80 @@ public sealed class EnvironmentRobotsServiceTests
     }
 
     [Test]
+    public void Get_WhenTheModelIsLoadedFromTheRepository_ThenTheModelIsAddedToTheCache()
+    {
+        // Arrange
+        var environmentName = "Test";
+        var model = new EnvironmentRobotsModel { EnvironmentName = environmentName, UseNoIndex = true };
+
+        _mockRepository.Setup(x => x.Get(It.IsAny<string>())).Returns(model);
+
+        // Act
+        _service.Get(environmentName);
+
+        // Assert
+        _mockCacheHandler.Verify(x => x.Add(It.IsAny<string>(), model), Times.Once);
+    }
+
+    [Test]
+    public void Get_WhenNoConfigurationHasBeenSavedForTheEnvironment_ThenADisabledModelIsReturned()
+    {
+        // Arrange
+        var environmentName = "Test";
+
+        _mockRepository.Setup(x => x.Get(It.IsAny<string>())).Returns((EnvironmentRobotsModel)null);
+
+        // Act
+        var result = _service.Get(environmentName);
+
+        // Assert
+        Assert.That(result, Is.Not.Null);
+        Assert.That(result.EnvironmentName, Is.EqualTo(environmentName));
+        Assert.That(result.IsEnabled, Is.False);
+    }
+
+    [Test]
+    public void Get_WhenNoConfigurationHasBeenSavedForTheEnvironment_ThenTheDisabledModelIsAddedToTheCache()
+    {
+        // Arrange
+        var environmentName = "Test";
+
+        _mockRepository.Setup(x => x.Get(It.IsAny<string>())).Returns((EnvironmentRobotsModel)null);
+
+        // Act
+        _service.Get(environmentName);
+
+        // Assert
+        _mockCacheHandler.Verify(
+            x => x.Add(It.IsAny<string>(), It.Is<EnvironmentRobotsModel>(m => m.EnvironmentName == environmentName && !m.IsEnabled)),
+            Times.Once);
+    }
+
+    [Test]
+    public void GetCurrent_WhenNoConfigurationHasBeenSavedForTheEnvironment_ThenTheRepositoryIsOnlyQueriedOnce()
+    {
+        // Arrange
+        var environmentName = "Test";
+        EnvironmentRobotsModel cachedModel = null;
+
+        _mockHostingEnvironment.Setup(x => x.EnvironmentName).Returns(environmentName);
+        _mockRepository.Setup(x => x.Get(It.IsAny<string>())).Returns((EnvironmentRobotsModel)null);
+        _mockCacheHandler.Setup(x => x.Get<EnvironmentRobotsModel>(It.IsAny<string>())).Returns(() => cachedModel);
+        _mockCacheHandler.Setup(x => x.Add(It.IsAny<string>(), It.IsAny<EnvironmentRobotsModel>()))
+                         .Callback<string, EnvironmentRobotsModel>((_, model) => cachedModel = model);
+
+        // Act
+        _service.GetCurrent();
+        _service.GetCurrent();
+        var result = _service.GetCurrent();
+
+        // Assert
+        Assert.That(result, Is.Not.Null);
+        Assert.That(result.IsEnabled, Is.False);
+        _mockRepository.Verify(x => x.Get(It.IsAny<string>()), Times.Once);
+    }
+
+    [Test]
     [TestCaseSource(typeof(CommonTestCases), nameof(CommonTestCases.EmptyStrings))]
     public void GetCurrent_WhenPassedAnEmptyEnvironmentName_ReturnsNull(string environmentName)
     {
