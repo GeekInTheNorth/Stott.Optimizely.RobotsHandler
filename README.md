@@ -207,6 +207,7 @@ Thank you for your feedback and contributions go to the following members of the
 
 | Contributor | Bug Reports | Pull Requests |
 |-------------|-------------|---------------|
+| [Minesh Shah](https://github.com/MineshS) | 1 | 1 |
 | [Paul Mcgann](https://github.com/paulmcgann) | 1 | 1 |
 | [Ellinge](https://github.com/ellinge) | 1 | 1 |
 | [Tomas Hensrud Gulla](https://github.com/tomahg) | - | 1 |
