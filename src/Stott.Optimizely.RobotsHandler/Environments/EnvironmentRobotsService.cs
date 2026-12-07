@@ -58,8 +58,8 @@ public sealed class EnvironmentRobotsService : IEnvironmentRobotsService
 
         // When no configuration has been saved for the environment, cache a disabled default so the
         // database is not queried on every request.
-        environmentModel = repository.Value.Get(environmentName) ?? new EnvironmentRobotsModel { EnvironmentName = environmentName };
-        cacheHandler.Add(cacheKey, environmentModel);
+        environmentModel = _repository.Value.Get(environmentName) ?? new EnvironmentRobotsModel { EnvironmentName = environmentName };
+        _cacheHandler.Add(cacheKey, environmentModel);
 
         return environmentModel;
     }
