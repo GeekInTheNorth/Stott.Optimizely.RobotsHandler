@@ -40,11 +40,10 @@ public sealed class EnvironmentRobotsService(
             return environmentModel;
         }
 
-        environmentModel = repository.Value.Get(environmentName);
-        if (environmentModel is not null)
-        {
-            cacheHandler.Add(cacheKey, environmentModel);
-        }
+        // When no configuration has been saved for the environment, cache a disabled default so the
+        // database is not queried on every request.
+        environmentModel = repository.Value.Get(environmentName) ?? new EnvironmentRobotsModel { EnvironmentName = environmentName };
+        cacheHandler.Add(cacheKey, environmentModel);
 
         return environmentModel;
     }

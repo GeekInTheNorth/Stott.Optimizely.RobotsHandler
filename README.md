@@ -1,6 +1,6 @@
 # Stott.Optimizely.RobotsHandler
 
-[![Platform](https://img.shields.io/badge/Platform-.NET%206-blue.svg?style=flat)](https://docs.microsoft.com/en-us/dotnet/)
+[![Platform](https://img.shields.io/badge/Platform-.NET%2010-blue.svg?style=flat)](https://docs.microsoft.com/en-us/dotnet/)
 [![Platform](https://img.shields.io/badge/Optimizely-%2012%2C13-blue.svg?style=flat)](http://world.episerver.com/cms/)
 [![GitHub](https://img.shields.io/github/license/GeekInTheNorth/Stott.Optimizely.RobotsHandler)](https://github.com/GeekInTheNorth/Stott.Optimizely.RobotsHandler/blob/main/LICENSE.txt)
 ![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/GeekInTheNorth/Stott.Optimizely.RobotsHandler/dotnet.yml?branch=main)
@@ -207,6 +207,7 @@ Thank you for your feedback and contributions go to the following members of the
 
 | Contributor | Bug Reports | Pull Requests |
 |-------------|-------------|---------------|
+| [Minesh Shah](https://github.com/MineshS) | 1 | 1 |
 | [Paul Mcgann](https://github.com/paulmcgann) | 1 | 1 |
 | [Ellinge](https://github.com/ellinge) | 1 | 1 |
 | [Tomas Hensrud Gulla](https://github.com/tomahg) | - | 1 |
